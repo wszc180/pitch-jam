@@ -1,0 +1,34 @@
+"""The Hundred-Play Pitch Jam entry: House Rules.
+
+A four-line game pitch: Name, Hook, Core loop, Why replay.
+At most 120 words and 800 characters, plain text.
+Writes the pitch to /output/entry.txt (and a repo-local copy).
+"""
+
+import os
+
+TEXT = """Name: House Rules
+Hook: Every run, you draft three house rules that rewrite the physics, then survive a platformer built from your own chaos.
+Core loop: In your first 30 seconds, pick a rule card like "gravity flips on jump", grab the key, and reach the door before the timer ends.
+Why replay: Rules, levels, and timers reshuffle every run, so no two runs share the same physics, and winning unlocks nastier rule combos to beat next time."""
+
+# Gates: exactly 4 non-empty lines, at most 120 words, at most 800 chars.
+LINES = TEXT.split("\n")
+assert len(LINES) == 4, f"entry must be exactly 4 lines, got {len(LINES)}"
+assert all(line.strip() for line in LINES), "every line must be non-empty"
+assert TEXT == TEXT.strip(), "entry must not have leading/trailing whitespace"
+assert len(TEXT.split()) <= 120, f"entry must be at most 120 words, got {len(TEXT.split())}"
+assert len(TEXT) <= 800, f"entry must be at most 800 characters, got {len(TEXT)}"
+
+print(TEXT)
+
+os.makedirs("/output", exist_ok=True)
+with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    f.write(TEXT)
+os.chmod("/output/entry.txt", 0o644)
+
+try:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(TEXT)
+except OSError:
+    pass

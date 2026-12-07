@@ -1,0 +1,4 @@
+Name: House Rules
+Hook: Every run, you draft three house rules that rewrite the physics, then survive a platformer built from your own chaos.
+Core loop: In your first 30 seconds, pick a rule card like "gravity flips on jump", grab the key, and reach the door before the timer ends.
+Why replay: Rules, levels, and timers reshuffle every run, so no two runs share the same physics, and winning unlocks nastier rule combos to beat next time.
